@@ -395,7 +395,7 @@ if generate:
 
         for chunk in app.stream(
             {
-                "messages": [HumanMessage(content=user_query)],
+                "message": [HumanMessage(content=user_query)],
                 "user_query": user_query,
                 "flight_results": "",
                 "hotel_results": "",
@@ -425,7 +425,7 @@ if generate:
                         st.markdown(text or "_No itinerary generated._")
 
                     elif node_name == "final_agent":
-                        msgs = state_update.get("messages", [])
+                        msgs = state_update.get("message", [])
                         text = msgs[-1].content if msgs else ""
                         collected["final_response"] = text
                         st.markdown(text or "_No final response._")
